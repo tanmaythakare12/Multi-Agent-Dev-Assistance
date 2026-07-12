@@ -293,6 +293,7 @@ class CodingPipeline:
     """Planner -> Coder -> (conditional) Debugger, same as MultiAgentCodeGeneration.py"""
 
     def __init__(self):
+        self.client = OpenAI()
         print("Loading Planner (microsoft/phi-1_5)...")
         self.planner_tok, self.planner_model = load_model_and_tokenizer(PLANNER_MODEL_NAME)
         print("Loading Coder (deepseek-ai/deepseek-coder-1.3b-instruct)...")
@@ -395,7 +396,7 @@ implementation. Return ONLY code, no explanation.
 SPECIFICATION:
 {prompt}
 """
-        response = self.router.client.chat.completions.create(
+        response = self.client.chat.completions.create(
             model=CLASSIFIER_MODEL_NAME,
             messages=[
                 {"role": "system", "content": "You are a careful test-writing assistant."},
